@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Module10Assignment_ContactList.Views.AddContactPage"
+             Title="Add Contact">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="20">
+
+            <Label Text="Add New Contact"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"/>
+
+            <Entry Placeholder="Name *"
+                   Text="{Binding Name}"
+                   FontSize="16"/>
+
+            <Entry Placeholder="Email *"
+                   Text="{Binding Email}"
+                   Keyboard="Email"
+                   FontSize="16"/>
+
+            <Entry Placeholder="Phone Number"
+                   Text="{Binding PhoneNumber}"
+                   Keyboard="Telephone"
+                   FontSize="16"/>
+
+            <Editor Placeholder="Description"
+                    Text="{Binding Description}"
+                    HeightRequest="100"
+                    FontSize="16"/>
+
+            <Button Text="Save Contact"
+                    Command="{Binding SaveContactCommand}"
+                    BackgroundColor="#2196F3"
+                    TextColor="White"
+                    FontSize="16"
+                    CornerRadius="5"
+                    HeightRequest="50"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

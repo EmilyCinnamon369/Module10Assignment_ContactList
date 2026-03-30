@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:converters="clr-namespace:Module10Assignment_ContactList.Converters"
+             x:Class="Module10Assignment_ContactList.Views.ContactDetailsPage"
+             Title="Contact Details">
+
+	<ContentPage.Resources>
+		<ResourceDictionary>
+			<converters:InverseBoolConverter x:Key="InverseBoolConverter"/>
+		</ResourceDictionary>
+	</ContentPage.Resources>
+
+	<Grid RowDefinitions="Auto, Auto, *">
+		
+		<HorizontalStackLayout Grid.Row="0"
+                               Spacing="10"
+                               Padding="20">
+
+			<Button Text="Back"
+                    Command="{Binding GoBackCommand}"
+                    BackgroundColor="Gray"
+                    TextColor="White"
+                    HorizontalOptions="Start"
+                    WidthRequest="100"/>
+
+			<Button IsVisible="{Binding IsEditing, Converter={StaticResource InverseBoolConverter}}"
+                    Text="Edit"
+                    Command="{Binding EditContactCommand}"
+                    BackgroundColor="#FF9800"
+                    TextColor="White"
+                    HorizontalOptions="EndAndExpand"
+                    WidthRequest="100"/>
+
+			<Button IsVisible="{Binding IsEditing}"
+                    Text="Save"
+                    Command="{Binding SaveContactCommand}"
+                    BackgroundColor="#4CAF50"
+                    TextColor="White"
+                    HorizontalOptions="EndAndExpand"
+                    WidthRequest="100"/>
+
+			<Button IsVisible="{Binding IsEditing}"
+                    Text="Cancel"
+                    Command="{Binding CancelEditCommand}"
+                    BackgroundColor="Gray"
+                    TextColor="White"
+                    HorizontalOptions="End"
+                    WidthRequest="100"/>
+
+		</HorizontalStackLayout>
+
+		<ScrollView Grid.Row="1">
+			<VerticalStackLayout Spacing="15" Padding="20">
+
+				<Label Text="Contact Information"
+                       FontSize="20"
+                       FontAttributes="Bold"/>
+
+				<Frame BorderColor="#E0E0E0"
+                       CornerRadius="5"
+                       Padding="15">
+					<VerticalStackLayout Spacing="10">
+
+						<Label Text="Name:" FontAttributes="Bold"/>
+						<Entry IsVisible="{Binding IsEditing}"
+                               Text="{Binding EditName}"
+                               FontSize="16"/>
+						<Label IsVisible="{Binding IsEditing, Converter={StaticResource InverseBoolConverter}}"
+                               Text="{Binding Contact.Name}"
+                               FontSize="16"/>
+
+						<Label Text="Email:" FontAttributes="Bold"/>
+						<Entry IsVisible="{Binding IsEditing}"
+                               Text="{Binding EditEmail}"
+                               Keyboard="Email"
+                               FontSize="16"/>
+						<Label IsVisible="{Binding IsEditing, Converter={StaticResource InverseBoolConverter}}"
+                               Text="{Binding Contact.Email}"
+                               FontSize="16"/>
+
+						<Label Text="Phone:" FontAttributes="Bold"/>
+						<Entry IsVisible="{Binding IsEditing}"
+                               Text="{Binding EditPhoneNumber}"
+                               Keyboard="Telephone"
+                               FontSize="16"/>
+						<Label IsVisible="{Binding IsEditing, Converter={StaticResource InverseBoolConverter}}"
+                               Text="{Binding Contact.PhoneNumber}"
+                               FontSize="16"/>
+
+						<Label Text="Description:" FontAttributes="Bold"/>
+						<Editor IsVisible="{Binding IsEditing}"
+                                Text="{Binding EditDescription}"
+                                HeightRequest="100"
+                                FontSize="16"/>
+						<Label IsVisible="{Binding IsEditing, Converter={StaticResource InverseBoolConverter}}"
+                               Text="{Binding Contact.Description}"
+                               FontSize="16"/>
+
+					</VerticalStackLayout>
+				</Frame>
+
+			</VerticalStackLayout>
+		</ScrollView>
+
+	</Grid>
+
+</ContentPage>
